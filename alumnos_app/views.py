@@ -2,16 +2,22 @@ from django.contrib.auth import authenticate
 from django.shortcuts import get_object_or_404
 from rest_framework import status
 from rest_framework.authtoken.models import Token
-from rest_framework.decorators import api_view, permission_classes
+from rest_framework.decorators import api_view, permission_classes, throttle_classes
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
+from rest_framework.throttling import ScopedRateThrottle
 
 from .models import Alumno, AsignaturaSemestre
 from .serializers import AlumnoSerializer, AsignaturaSemestreSerializer
 
 
+class LoginThrottle(ScopedRateThrottle):
+    throttle_scope = "login"
+
+
 @api_view(["POST"])
 @permission_classes([AllowAny])
+@throttle_classes([LoginThrottle])
 def login(request):
     username = request.data.get("username")
     password = request.data.get("password")
