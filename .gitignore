@@ -1,0 +1,16 @@
+# Archivos de trabajo de la raiz (no entregables)
+/*.pdf
+/*.md
+!README.md
+
+# Python / Django
+venv/
+__pycache__/
+*.pyc
+.env
+db.sqlite3
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
